@@ -1,0 +1,77 @@
+# Steps 1 : create a new repository on GITHUB
+
+# Steps 2 : git init
+# Steps 3 : git commit -m "first commit"
+# Steps 4 : git remote add origin git@github.com:krprabhatSingh/testinvv.git
+# Steps 5 : git push -u origin main
+
+############################################################################
+# If will get the issues in Steps 3, follow below command line 11 and 14.
+############################################################################
+Issues probably occurs : 
+    Author identity unknown
+
+    *** Please tell me who you are.
+
+# Steps need to folow to resolve the issues which occurs in Step 3
+----------------------------------------------------------------------
+
+Admin@DESKTOP-HPMI9RS MINGW64 /d/Learning/FastApi_Tutorial (master)
+$ git config user.email "xyz@gmail.com"
+
+Admin@DESKTOP-HPMI9RS MINGW64 /d/Learning/FastApi_Tutorial (master)
+$ git config user.name "xyz"
+
+$ Foolw Steps 3 with this command : git commit -m "Setup first cho1"
+
+# Output of the above command : 
+
+[master (root-commit) 646488d] Setup first cho1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ch01/fastapi_setup_steps.txt
+
+########################################################################
+# If will ge the issues in Steps 5 : follow the below command : 
+# might be you will face this issues : 
+########################################################################
+
+Admin@DESKTOP-HPMI9RS MINGW64 /d/Learning/FastApi_Tutorial (master)
+$ git push origin master
+      The authenticity of host 'github.com (0.2.5.7)' can't be established.
+      ED25519 key fingerprint is: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+      This key is not known by any other names.
+      Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+      Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+      git@github.com: Permission denied (publickey).
+      fatal: Could not read from remote repository.
+
+      Please make sure you have the correct access rights
+      and the repository exists.
+
+
+# Steps to reosolve issues occur in Steps 5: 
+
+Generate a new key: If you do not have one run:, 
+
+  $ ssh-keygen -t ed25519 -C "your_email@example.com".
+
+Start the SSH agent: Run 
+eval "$(ssh-agent -s)" and add your key using ssh-add ~/.ssh/id_ed25519.
+
+  $ eval "$(ssh-agent -s)" ssh-add ~/.ssh/id_ed25519
+
+
+  output : 
+  Agent pid 137
+  Identity added: /c/Users/Admin/.ssh/id_ed25519 (xyz@gmail.com)
+
+
+  $ cat ~/ .ssh/id_ed25519.pub
+  output : 
+  cat: /c/Users/Admin/: Is a directory
+  ssh-ed25519 AAAAC3xcvvvvvdfdgdggefefgdfeeggegU xyz@gmail.com
+
+
+Step 6 : Add to GitHub: Go to your GitHub profile settings, click SSH and GPG keys, then New SSH key, and paste your key.
+
+
